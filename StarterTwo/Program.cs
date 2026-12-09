@@ -194,110 +194,97 @@ namespace Binary_Search_Tree
 
             return rv;
         }
-
-        public void deleteNode(int value)
-        {
-            Node current;
-            Node parent;
-            bool leftNode;
-
-            if (_root == null) return;
-
-            current = _root;
-            parent = null;
-            leftNode = true;
-            while (true)
-            {
-                if (current.Data == value)
-                {
-                    if ((current.Left == null) && (current.Right == null))
-                    {
-                        if (parent == null)
-                        {
-                            _root = null;
-                        }
-                        else if (leftNode)
-                        {
-                            parent.Left = null;
-                        }
-                        else
-                        {
-                            parent.Right = null;
-                        }
-                        _count--;
-                    }
-                    else if ((current.Left != null) && (current.Right != null))
-                    {
-                        int temp = minimum(current.Right);
-                        deleteNode(temp);
-                        current.Data = temp;
-                    }
-                    else
-                    {
-                        if (parent == null)
-                        {
-                            if (current.Left != null)
-                            {
-                                _root = current.Left;
-                            }
-                            else
-                            {
-                                _root = current.Right;
-                            }
-                        }
-                        else if (current.Left != null)
-                        {
-                            if (leftNode)
-                            {
-                                parent.Left = current.Left;
-                            }
-                            else
-                            {
-                                parent.Right = current.Left;
-                            }
-                        }
-                        else
-                        {
-                            if (leftNode)
-                            {
-                                parent.Left = current.Right;
-                            }
-                            else
-                            {
-                                parent.Right = current.Right;
-                            }
-                        }
-                        _count--;
-                    }
-                    break;
-                }
-                else if (value < current.Data)
-                {
-                    parent = current;
-                    current = current.Left;
-                    leftNode = true;
-                }
-                else
-                {
-                    parent = current;
-                    current = current.Right;
-                    leftNode = false;
-                }
-            }
-        }
-
         int minimum(Node current)
         {
-            if (current.Left == null)
+            if (current.Left == null)   //1: (current.Left == null)
             {
                 return current.Data;
             }
             else
             {
-                return minimum(current.Left);
+                return minimum(current.Left);  //1: (current.Left)
             }
 
         }
+
+        private void deleteR(int value, Node current, Node parent)
+        {
+            if (current.Data == value)
+            {
+                if ((current.Left == null) && (current.Right == null))  //Leaf Node
+                {
+                    if (parent == null)
+                    {
+                        _root = null;
+                    }
+                    else if (value < parent.Data)
+                    {
+                        parent.Left = null;
+                    }
+                    else
+                    {
+                        parent.Right = null;
+                    }
+                    _count--;
+                }
+                else if ((current.Left != null) && (current.Right != null))  //Has two children
+                {
+                    int temp = minimum(current.Right);
+                    deleteR(temp, current, parent);
+                    current.Data = temp;
+                }
+                else  //One Child (either left or right)
+                {
+                    if (parent == null) { 
+                        if (current.Left != null) {
+                            _root = current.Left;
+                        }
+                        else
+                        {
+                            _root = current.Right;
+                        }
+                    } 
+                    else if (current.Left != null)
+                    {
+                        if (value < parent.Data)
+                        {
+                            parent.Left = current.Left;
+                        }
+                        else
+                        {
+                            parent.Right = current.Left;
+                        }
+                    }
+                    else
+                    {
+                        if (value < parent.Data)
+                        {
+                            parent.Left = current.Right;
+                        }
+                        else
+                        {
+                            parent.Right = current.Right;
+                        }
+                    }
+                    _count--;
+                }
+            }
+            else if (value < current.Data)
+            {
+                deleteR(value, current.Left, current);
+            }
+            else
+            {
+                deleteR(value, current.Right, current);
+            }
+        }
+
+        public void deleteNodeR(int value)
+        {
+            if (_count == 0) return;
+            deleteR(value, _root, null);
+        }
+
     }
 
 
@@ -340,7 +327,7 @@ namespace Binary_Search_Tree
                     if (intTemp < 0) break;
                     if (tree.doesExist(intTemp))
                     {
-                        tree.deleteNode(intTemp);
+                        tree.deleteNodeR(intTemp);
                         Console.WriteLine("  Deleted Node '{0}' from tree", intTemp);
                     }
                     else
