@@ -195,7 +195,8 @@ namespace Binary_Search_Tree
 
             return rv;
         }
-        int minimum(Node current)
+
+        int minimum(Node current)  //Find the minumum value in the subtree rooted at current node
         {
             if (current.Right == null)   
             {
@@ -208,7 +209,7 @@ namespace Binary_Search_Tree
 
         }
 
-        private Node deleteR2(int value, Node current)
+        private Node deleteR2(int value, Node current)   //Delete a node with the given value in the subtree rooted at current node
         {
             Node rv = null;
 
@@ -227,8 +228,10 @@ namespace Binary_Search_Tree
                     deleteR2(temp, current);
                     current.Data = temp;
                     rv = current;
+                    _count--;
 
                 }
+                //Must be a node with one child
                 else if (current.Right == null)
                 {
                     rv = current.Left;
@@ -264,7 +267,7 @@ namespace Binary_Search_Tree
         public void deleteNodeR(int value)
         {
             if (_count == 0) return;
-            _root = deleteR2(value, _root);
+            deleteR2(value, _root);
         }
     }
 
