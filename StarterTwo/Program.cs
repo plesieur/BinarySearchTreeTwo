@@ -98,6 +98,7 @@ namespace Binary_Search_Tree
             else
             {
                 printLeaf(_root);
+                Console.WriteLine();
             }
         }
 
@@ -108,7 +109,7 @@ namespace Binary_Search_Tree
                 printLeaf(current.Left);
             }
 
-            Console.WriteLine(current.Data);
+            Console.Write("{0} ",current.Data);
 
             if (current.Right != null)
             {
@@ -196,13 +197,13 @@ namespace Binary_Search_Tree
         }
         int minimum(Node current)
         {
-            if (current.Left == null)   //1: (current.Left == null)
+            if (current.Right == null)   
             {
                 return current.Data;
             }
             else
             {
-                return minimum(current.Left);  //1: (current.Left)
+                return minimum(current.Right);  
             }
 
         }
