@@ -38,7 +38,7 @@ namespace Binary_Search_Tree
 
     class BinarySearchTree
     {
-        private Node _root;
+        private Node? _root;
         private int _count;
 
         public BinarySearchTree()
@@ -207,88 +207,68 @@ namespace Binary_Search_Tree
 
         }
 
-        private void deleteR(int value, Node current, Node parent)
+        private Node deleteR2(int value, Node current)
         {
+            Node rv = null;
+
             if (current.Data == value)
             {
-                if ((current.Left == null) && (current.Right == null))  //Leaf Node
+                if ((current.Left == null) && (current.Right == null))
                 {
-                    if (parent == null)
-                    {
-                        _root = null;
-                    }
-                    else if (value < parent.Data)
-                    {
-                        parent.Left = null;
-                    }
-                    else
-                    {
-                        parent.Right = null;
-                    }
+                    //Leaf Node
+                    rv = null;
                     _count--;
                 }
-                else if ((current.Left != null) && (current.Right != null))  //Has two children
+                else if ((current.Left != null) && (current.Right != null))
                 {
+                    //Node with two children
                     int temp = minimum(current.Right);
-                    deleteR(temp, current, parent);
+                    deleteR2(temp, current);
                     current.Data = temp;
+                    rv = current;
+
                 }
-                else  //One Child (either left or right)
+                else if (current.Right == null)
                 {
-                    if (parent == null) { 
-                        if (current.Left != null) {
-                            _root = current.Left;
-                        }
-                        else
-                        {
-                            _root = current.Right;
-                        }
-                    } 
-                    else if (current.Left != null)
-                    {
-                        if (value < parent.Data)
-                        {
-                            parent.Left = current.Left;
-                        }
-                        else
-                        {
-                            parent.Right = current.Left;
-                        }
-                    }
-                    else
-                    {
-                        if (value < parent.Data)
-                        {
-                            parent.Left = current.Right;
-                        }
-                        else
-                        {
-                            parent.Right = current.Right;
-                        }
-                    }
+                    rv = current.Left;
                     _count--;
                 }
-            }
-            else if (value < current.Data)
-            {
-                deleteR(value, current.Left, current);
+                else
+                {
+                    rv = current.Right;
+                    _count--;
+                }
             }
             else
             {
-                deleteR(value, current.Right, current);
+                if ((value < current.Data) && (current.Left != null))
+                {
+                    current.Left = deleteR2(value, current.Left);
+                    rv = current;
+                }
+                else if ((value > current.Data) && (current.Right != null))
+                {
+                    current.Right = deleteR2(value, current.Right);
+                    rv = current;
+                }
+                else
+                {
+                    rv = current;
+                }
             }
+
+            return rv;
         }
 
         public void deleteNodeR(int value)
         {
             if (_count == 0) return;
-            deleteR(value, _root, null);
+            _root = deleteR2(value, _root);
         }
-
     }
 
 
-    class Program
+class Program
     {
         static void Main(string[] args)
         {
